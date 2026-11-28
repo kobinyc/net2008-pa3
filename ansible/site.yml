@@ -1,0 +1,59 @@
+---
+- name: Configure PA3 report server
+  hosts: report
+  gather_facts: false
+
+  tasks:
+    - name: Install Python for Ansible Docker connection
+      raw: |
+        if ! command -v python3 >/dev/null 2>&1; then
+          apt-get update
+          apt-get install -y python3
+          echo "PYTHON_INSTALLED"
+        fi
+      register: python_bootstrap
+      changed_when: "'PYTHON_INSTALLED' in python_bootstrap.stdout"
+
+    - name: Gather facts
+      setup:
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Read summary JSON
+      slurp:
+        src: /out/summary.json
+      register: summary_file
+
+    - name: Convert summary JSON
+      set_fact:
+        summary_data: "{{ summary_file.content | b64decode | from_json }}"
+
+    - name: Create Nginx configuration
+      template:
+        src: templates/site.conf.j2
+        dest: /etc/nginx/sites-available/default
+        mode: "0644"
+      notify: Reload Nginx
+
+    - name: Create report homepage
+      template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        mode: "0644"
+      notify: Reload Nginx
+
+    - name: Ensure Nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Reload Nginx
+      service:
+        name: nginx
+        state: reloaded

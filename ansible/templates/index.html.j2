@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ report_title }}</title>
+</head>
+<body>
+    <h1>{{ report_title }}</h1>
+
+    <h2>Student Information</h2>
+    <p>Student ID: {{ student_id_last4 }}</p>
+
+    <h2>Access Log Summary</h2>
+    <p>Total Requests: {{ summary_data.total_requests }}</p>
+    <p>Malformed Entries: {{ summary_data.malformed }}</p>
+    <p>Unique Clients: {{ summary_data.unique_clients }}</p>
+
+    <h2>Reports</h2>
+    <ul>
+        <li><a href="/summary.json">View JSON Report</a></li>
+        <li><a href="/summary.xml">View XML Report</a></li>
+    </ul>
+</body>
+</html>
