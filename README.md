@@ -1,4 +1,5 @@
 # NET2008 PA3 - Containerized Infrastructure Pipeline
+The pipeline validates JSON and XML reports and saves deployment evidence.
 Processes web logs using Docker, Terraform, Ansible, and Python.
 ## Requirements
 Docker Desktop, Terraform, Ansible, Python 3.
