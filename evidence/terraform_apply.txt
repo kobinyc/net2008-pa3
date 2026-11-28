@@ -49,7 +49,7 @@ Terraform will perform the following actions:
 
       [32m+[0m[0m labels {
           [32m+[0m[0m label = "owner"
-          [32m+[0m[0m value = \"REDACTED\"
+          [32m+[0m[0m value = "REDACTED"
         }
 
       [32m+[0m[0m networks_advanced {
@@ -115,7 +115,7 @@ Terraform will perform the following actions:
 
       [32m+[0m[0m labels {
           [32m+[0m[0m label = "owner"
-          [32m+[0m[0m value = \"REDACTED\"
+          [32m+[0m[0m value = "REDACTED"
         }
 
       [32m+[0m[0m networks_advanced {
@@ -179,7 +179,7 @@ Terraform will perform the following actions:
 
 Changes to Outputs:
   [32m+[0m[0m report_url       = "http://localhost:8800"
-  [32m+[0m[0m student_id_last4 = \"REDACTED\"
+  [32m+[0m[0m student_id_last4 = "REDACTED"
 [0m[1mdocker_network.pa3_net: Creating...[0m[0m
 [0m[1mdocker_volume.pa3_out: Creating...[0m[0m
 [0m[1mdocker_image.app: Creating...[0m[0m
@@ -198,4 +198,4 @@ Apply complete! Resources: 6 added, 0 changed, 0 destroyed.[0m
 Outputs:
 
 [0mreport_url = "http://localhost:8800"
-student_id_last4 = \"REDACTED\"
+student_id_last4 = "REDACTED"
